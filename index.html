@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Network Security Scanner</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="shield">🛡️</div>
+
+            <div>
+                <h1>Network Security Scanner</h1>
+                <p>Scan • Detect • Secure</p>
+            </div>
+        </div>
+
+        <div class="profile">
+            👤 <span>Aharon Kumar</span> ▼
+        </div>
+
+    </header>
+
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <nav>
+
+                <button class="nav-item active">
+                    🏠 <span>Dashboard</span>
+                </button>
+
+                <button class="nav-item">
+                    ⚡ <span>Scan</span>
+                </button>
+
+                <button class="nav-item">
+                    🕘 <span>Scan History</span>
+                </button>
+
+                <button class="nav-item">
+                    📄 <span>Reports</span>
+                </button>
+
+                <button class="nav-item">
+                    ⚙️ <span>Settings</span>
+                </button>
+
+            </nav>
+
+            <div class="system-status">
+                <span class="online-dot"></span>
+                System Ready
+                <small>v1.0.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENT -->
+        <main class="content">
+
+            <!-- WELCOME -->
+            <section class="welcome">
+
+                <div>
+                    <h2>Welcome to Network Security Scanner</h2>
+
+                    <p>
+                        Identify open ports, detect services and find
+                        potential security risks in your network.
+                    </p>
+                </div>
+
+                <div class="welcome-shield">🛡️</div>
+
+            </section>
+
+
+            <!-- SCAN CONFIGURATION -->
+            <section class="card configuration">
+
+                <div class="section-title">
+                    <span>🎯</span>
+                    <h2>Scan Configuration</h2>
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="input-group">
+
+                        <label>Target IP / Hostname</label>
+
+                        <input
+                            type="text"
+                            id="target"
+                            value="127.0.0.1"
+                            placeholder="Enter IP address"
+                        >
+
+                        <small>
+                            Enter an IP address or hostname
+                        </small>
+
+                    </div>
+
+
+                    <div class="input-group small-input">
+
+                        <label>Start Port</label>
+
+                        <input
+                            type="number"
+                            id="startPort"
+                            value="1"
+                            min="1"
+                            max="65535"
+                        >
+
+                    </div>
+
+
+                    <div class="input-group small-input">
+
+                        <label>End Port</label>
+
+                        <input
+                            type="number"
+                            id="endPort"
+                            value="100"
+                            min="1"
+                            max="65535"
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>Scan Type</label>
+
+                        <select id="scanType">
+                            <option>TCP (Recommended)</option>
+                            <option>Quick Scan</option>
+                        </select>
+
+                    </div>
+
+
+                    <button class="scan-button" onclick="startDemoScan()">
+                        ▶️ START SCAN
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESULTS -->
+            <section class="card">
+
+                <div class="results-header">
+
+                    <div class="section-title">
+                        <span>📊</span>
+                        <h2>Scan Results</h2>
+                    </div>
+
+                    <div class="completed">
+                        <span class="online-dot"></span>
+                        Scan Completed
+                    </div>
+
+                </div>
+
+
+                <!-- STAT CARDS -->
+                <div class="stats">
+
+                    <div class="stat-card open">
+                        <span>✓</span>
+                        <div>
+                            <p>Open Ports</p>
+                            <strong id="openPorts">5</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card closed">
+                        <span>✕</span>
+                        <div>
+                            <p>Closed Ports</p>
+                            <strong id="closedPorts">95</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card total">
+                        <span>◉</span>
+                        <div>
+                            <p>Total Scanned</p>
+                            <strong id="totalPorts">100</strong>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card chart-card">
+
+                        <div class="circle-chart">
+                            <span>5%</span>
+                        </div>
+
+                        <div class="legend">
+                            <p>🟢 Open (5)</p>
+                            <p>🔴 Closed (95)</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULTS TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Port</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Risk Level</th>
+                                <th>Information</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resultsTable">
+
+                            <tr>
+                                <td>1</td>
+                                <td>22</td>
+                                <td>SSH</td>
+                                <td><span class="status open-status">OPEN</span></td>
+                                <td><span class="risk low">LOW</span></td>
+                                <td>SSH Service</td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>80</td>
+                                <td>HTTP</td>
+                                <td><span class="status open-status">OPEN</span></td>
+                                <td><span class="risk medium">MEDIUM</span></td>
+                                <td>Web Server</td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>443</td>
+                                <td>HTTPS</td>
+                                <td><span class="status open-status">OPEN</span></td>
+                                <td><span class="risk low">LOW</span></td>
+                                <td>Secure Web Server</td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td>3306</td>
+                                <td>MySQL</td>
+                                <td><span class="status open-status">OPEN</span></td>
+                                <td><span class="risk medium">MEDIUM</span></td>
+                                <td>Database Service</td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td>8080</td>
+                                <td>HTTP-Proxy</td>
+                                <td><span class="status open-status">OPEN</span></td>
+                                <td><span class="risk low">LOW</span></td>
+                                <td>Proxy Server</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOTTOM CARDS -->
+            <div class="bottom-grid">
+
+
+                <!-- PROGRESS -->
+                <section class="card">
+
+                    <div class="section-title">
+                        <span>◷</span>
+                        <h2>Port Scan Progress</h2>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+
+                    <div class="progress-percent">100%</div>
+
+                    <div class="steps">
+
+                        <p>✓ Initializing scan</p>
+                        <p>✓ Resolving target</p>
+                        <p>✓ Scanning ports 1–100</p>
+                        <p>✓ Checking open ports</p>
+                        <p>✓ Identifying services</p>
+                        <p>✓ Generating results</p>
+
+                    </div>
+
+                    <div class="success-box">
+                        ✓ Scan Completed Successfully!
+                        <small>Found 5 open ports out of 100 scanned.</small>
+                    </div>
+
+                </section>
+
+
+                <!-- SERVICE DISTRIBUTION -->
+                <section class="card">
+
+                    <div class="section-title">
+                        <span>📈</span>
+                        <h2>Service Distribution</h2>
+                    </div>
+
+                    <div class="bar-chart">
+
+                        <div class="bar closed-bar">
+                            <span>95</span>
+                        </div>
+
+                        <div class="bar open-bar">
+                            <span>5</span>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-labels">
+                        <span>Closed</span>
+                        <span>Open</span>
+                    </div>
+
+                    <h3>Top Open Ports</h3>
+
+                    <div class="port-list">
+                        <p>22 <span>SSH</span></p>
+                        <p>80 <span>HTTP</span></p>
+                        <p>443 <span>HTTPS</span></p>
+                        <p>3306 <span>MySQL</span></p>
+                        <p>8080 <span>HTTP-Proxy</span></p>
+                    </div>
+
+                </section>
+
+
+                <!-- HISTORY -->
+                <section class="card">
+
+                    <div class="section-title">
+                        <span>🕘</span>
+                        <h2>Recent Scan History</h2>
+                    </div>
+
+                    <div class="history">
+
+                        <p>🟢 127.0.0.1 <span>5 open</span></p>
+                        <p>🟢 192.168.1.5 <span>3 open</span></p>
+                        <p>🟢 192.168.1.1 <span>4 open</span></p>
+                        <p>🟢 localhost <span>2 open</span></p>
+
+                    </div>
+
+
+                    <div class="report">
+
+                        <h3>📄 Export Report</h3>
+
+                        <p>
+                            Save scan results as a report.
+                        </p>
+
+                        <button>
+                            ⬇️ Generate PDF Report
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <footer>
+        Network Security Scanner | Built with Python & Flask
+        <span>Ethical Hacking • Stay Secure</span>
+    </footer>
+
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html> 
